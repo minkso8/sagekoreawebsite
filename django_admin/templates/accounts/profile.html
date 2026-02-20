@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}내 정보{% endblock %}
+{% block content %}
+<h1>내 정보</h1>
+<ul>
+  <li>username: {{ user.username }}</li>
+  <li>email: {{ user.email }}</li>
+  <li>full_name: {{ user.full_name }}</li>
+  <li>date_of_birth: {{ user.date_of_birth }}</li>
+  <li>school: {{ user.school }}</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,42 @@
+<%- include('partials/header', { title: '참가팀 가입' }) %>
+
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <h1>Sign Up</h1>
+    <p class="auth-note">Already a member? <a href="/login">Log In</a></p>
+    <form action="/signup" method="post" class="form-grid">
+      <label>
+        이메일
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        이름
+        <input type="text" name="fullName" required />
+      </label>
+      <label>
+        생년월일
+        <input type="date" name="birthDate" required />
+        <small>브라우저 입력이 안 되면 YYYY-MM-DD 형식으로 입력해 주세요.</small>
+      </label>
+      <label>
+        학교
+        <input type="text" name="schoolName" required />
+      </label>
+      <label>
+        아이디
+        <input type="text" name="username" required minlength="4" maxlength="20" />
+      </label>
+      <label>
+        비밀번호 (8자 이상)
+        <input type="password" name="password" minlength="8" required />
+      </label>
+      <label>
+        비밀번호 확인
+        <input type="password" name="passwordConfirm" minlength="8" required />
+      </label>
+      <button type="submit" class="btn btn-primary">회원가입</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: '공지사항' }) %>
+
+<section class="container section-block">
+  <div class="section-head">
+    <p class="eyebrow">Notice</p>
+    <h1>공지사항</h1>
+  </div>
+  <div class="notice-list">
+    <% if (notices.length === 0) { %>
+      <p>등록된 공지사항이 없습니다.</p>
+    <% } %>
+    <% notices.forEach((notice) => { %>
+      <a class="notice-item" href="/notices/<%= notice.id %>">
+        <div>
+          <h3><%= notice.title %></h3>
+          <p><%= notice.content.slice(0, 120) %>...</p>
+        </div>
+        <span><%= dayjs(notice.created_at).format('YYYY.MM.DD HH:mm') %></span>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header', { title: '로그인' }) %>
+
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <h1>참가자 로그인</h1>
+    <form action="/login" method="post" class="form-grid">
+      <label>
+        아이디 또는 이메일
+        <input type="text" name="identifier" required />
+      </label>
+      <label>
+        비밀번호
+        <input type="password" name="password" required />
+      </label>
+      <button type="submit" class="btn btn-primary">로그인</button>
+    </form>
+    <p class="auth-note">아직 계정이 없다면 <a href="/signup">참가팀 가입</a>을 진행해 주세요.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

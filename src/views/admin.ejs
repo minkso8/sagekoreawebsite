@@ -1,0 +1,64 @@
+<%- include('partials/header', { title: '관리자' }) %>
+
+<section class="container section-block">
+  <div class="section-head">
+    <p class="eyebrow">Admin</p>
+    <h1>운영 관리자 페이지</h1>
+  </div>
+
+  <div class="panel-grid">
+    <article class="panel-card">
+      <h2>공지사항 등록</h2>
+      <form action="/admin/notices" method="post" class="form-grid">
+        <label>
+          제목
+          <input type="text" name="title" required />
+        </label>
+        <label>
+          내용
+          <textarea name="content" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">공지 등록</button>
+      </form>
+
+      <h3>등록된 공지</h3>
+      <ul class="simple-list">
+        <% notices.forEach((notice) => { %>
+          <li>
+            <strong><%= notice.title %></strong>
+            <span><%= dayjs(notice.created_at).format('YYYY.MM.DD HH:mm') %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </article>
+
+    <article class="panel-card">
+      <h2>제출 서류 현황</h2>
+      <% if (submissions.length === 0) { %>
+        <p>아직 제출된 서류가 없습니다.</p>
+      <% } else { %>
+        <ul class="submission-list admin-list">
+          <% submissions.forEach((submission) => { %>
+            <li>
+              <div>
+                <strong><%= submission.team_name %> / <%= submission.business_name %></strong>
+                <p>
+                  <%= submission.representative_name || '-' %> ·
+                  <%= submission.contact_email || submission.email %> ·
+                  <%= dayjs(submission.created_at).format('YYYY.MM.DD HH:mm') %>
+                </p>
+              </div>
+              <div class="download-group">
+                <a href="/submissions/<%= submission.id %>/download?type=business-plan" class="btn btn-ghost">사업계획서</a>
+                <a href="/submissions/<%= submission.id %>/download?type=application" class="btn btn-ghost">참가신청서</a>
+                <a href="/submissions/<%= submission.id %>/download?type=consent" class="btn btn-ghost">참가동의서</a>
+              </div>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </article>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

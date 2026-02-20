@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b8f63" />
+  <title><%= title %> | SAGE KOREA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+  <div class="background-radial"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <img src="/assets/sage-korea-wordmark.png" alt="SAGE KOREA 로고" />
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <div class="nav-core">
+          <div class="nav-item"><a class="nav-link" href="/about">About</a></div>
+          <div class="nav-item"><a class="nav-link" href="/notices">News</a></div>
+          <div class="nav-item nav-item-dropdown">
+            <span class="nav-link nav-link-static" aria-haspopup="true" aria-expanded="false">대회 규정</span>
+            <div class="nav-dropdown" role="menu" aria-label="대회 규정 하위 메뉴">
+              <a href="/rules/world-cup" role="menuitem">World Cup Competition</a>
+              <a href="/rules/korea-selection" role="menuitem">한국대표 선발전</a>
+            </div>
+          </div>
+          <div class="nav-item"><a class="nav-link" href="/dashboard">참가등록</a></div>
+        </div>
+
+        <div class="nav-actions">
+          <% if (currentUser) { %>
+            <a href="/dashboard" class="action-pill">대시보드</a>
+            <% if (currentUser.role === 'admin') { %>
+              <a href="/admin" class="action-icon">관리자</a>
+            <% } %>
+            <form action="/logout" method="post" class="inline-form">
+              <button type="submit" class="text-btn">로그아웃</button>
+            </form>
+          <% } else { %>
+            <a href="/login" class="action-pill">로그인</a>
+            <a href="/signup" class="action-icon">가입</a>
+          <% } %>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <% if (flash) { %>
+    <div class="container flash-wrap">
+      <div class="flash flash-<%= flash.type %>"><%= flash.text %></div>
+    </div>
+  <% } %>
+
+  <main>

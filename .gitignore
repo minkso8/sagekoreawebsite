@@ -1,0 +1,11 @@
+node_modules
+.env
+.venv
+django_admin/.venv
+.DS_Store
+data/*.sqlite
+data/*.db
+data/*.db-*
+uploads/*
+!uploads/.gitkeep
+npm-debug.log*

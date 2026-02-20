@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: '공지 상세' }) %>
+
+<section class="container section-block single-column">
+  <a class="simple-link" href="/notices">← 공지사항 목록으로</a>
+  <article class="detail-card">
+    <h1><%= notice.title %></h1>
+    <p class="detail-meta">
+      등록일 <%= dayjs(notice.created_at).format('YYYY.MM.DD HH:mm') %>
+      <% if (notice.author_name) { %>
+        · 작성자 <%= notice.author_name %>
+      <% } %>
+    </p>
+    <p class="detail-text"><%= notice.content %></p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

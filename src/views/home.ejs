@@ -1,0 +1,80 @@
+<%- include('partials/header', { title: '청소년 창업대회', bodyClass: 'is-home' }) %>
+
+<section class="home-stage">
+  <div class="stage-media">
+    <img class="stage-image" src="/assets/home-hero-bg.jpg" alt="SAGE 대회 현장 배경 이미지" />
+  </div>
+  <div class="stage-overlay"></div>
+
+  <div class="container stage-content">
+    <div class="hero-focus">
+      <p class="stage-eyebrow">SAGE WORLD CUP KOREA</p>
+      <h1>
+        Where <span class="accent-green">Korean</span> Teen Entrepreneurs
+        <br />
+        Go <span class="accent-green">Global</span>
+      </h1>
+      <div class="hero-actions">
+        <a href="/signup" class="btn btn-primary">참가팀 등록</a>
+        <a href="/notices" class="btn btn-ghost">공지사항 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-block home-info" id="schedule">
+  <div class="section-head">
+    <p class="eyebrow">SAGE</p>
+    <h2>2026 한국대표 선발전 안내</h2>
+  </div>
+
+  <div class="card-grid">
+    <article class="info-card">
+      <h3>1차 서류 마감</h3>
+      <p>2026년 5월 15일 오후 10시까지</p>
+    </article>
+    <article class="info-card">
+      <h3>2차 심사 마감</h3>
+      <p>2026년 5월 21일 오후 10시까지</p>
+    </article>
+    <article class="info-card">
+      <h3>한국 대표 선발전</h3>
+      <p>2026년 5월 29일 오후 3시<br>서울대학교 호암교수회관 삼성컨벤션센터 목련홀</p>
+    </article>
+  </div>
+</section>
+
+<section class="container section-block home-grid">
+  <article class="detail-card">
+    <div class="section-head compact-head">
+      <p class="eyebrow">Schedule</p>
+      <h2>대회 진행 일정</h2>
+    </div>
+    <ul class="bullet-list">
+      <li><strong>1차 서류 접수</strong><span>팀 등록 후 대시보드에서 업로드</span></li>
+      <li><strong>2차 심사</strong><span>서류 평가 후 발표팀 공지</span></li>
+      <li><strong>한국 대표 선발</strong><span>최종 발표 및 질의응답</span></li>
+      <li><strong>2026 SAGE World Cup 본선</strong><span>베트남 하노이</span></li>
+    </ul>
+  </article>
+
+  <article class="detail-card">
+    <div class="section-head compact-head">
+      <p class="eyebrow">Notice</p>
+      <h2>최근 공지</h2>
+    </div>
+    <div class="notice-list">
+      <% notices.forEach((notice) => { %>
+        <a class="notice-item" href="/notices/<%= notice.id %>">
+          <div>
+            <h3><%= notice.title %></h3>
+            <p><%= notice.content %></p>
+          </div>
+          <span><%= dayjs(notice.created_at).format('YYYY.MM.DD') %></span>
+        </a>
+      <% }); %>
+    </div>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

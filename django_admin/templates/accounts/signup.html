@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}회원가입{% endblock %}
+{% block content %}
+<h1>Sign Up</h1>
+<p>Already a member? <a href="{% url 'login' %}">Log In</a></p>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <ul>
+      {% for err in form.non_field_errors %}
+        <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% for field in form %}
+    <div>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label><br />
+      {{ field }}
+      {% if field.help_text %}<div>{{ field.help_text|safe }}</div>{% endif %}
+      {% if field.errors %}
+        <ul>
+          {% for err in field.errors %}
+            <li>{{ err }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <br />
+  {% endfor %}
+
+  <button type="submit">가입하기</button>
+</form>
+{% endblock %}

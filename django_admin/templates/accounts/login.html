@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<h1>Log In</h1>
+<p>계정이 없나요? <a href="{% url 'signup' %}">회원가입</a></p>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <ul>
+      {% for err in form.non_field_errors %}
+        <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% for field in form %}
+    <div>
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label><br />
+      {{ field }}
+      {% if field.errors %}
+        <ul>
+          {% for err in field.errors %}
+            <li>{{ err }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    <br />
+  {% endfor %}
+
+  <button type="submit">로그인</button>
+</form>
+{% endblock %}
