@@ -12,6 +12,7 @@ ALLOWED_HOSTS = [
 ]
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -83,3 +84,18 @@ AUTHENTICATION_BACKENDS = [
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/me/'
 LOGOUT_REDIRECT_URL = '/login/'
+
+JAZZMIN_SETTINGS = {
+    'site_title': 'SAGE 관리자',
+    'site_header': 'Django 관리',
+    'site_brand': 'Django 관리',
+    'welcome_sign': '환영합니다',
+    'copyright': 'SAGE KOREA',
+    'navigation_expanded': True,
+    'show_ui_builder': True,
+}
+
+JAZZMIN_UI_TWEAKS = {
+    'theme': 'darkly',
+    'dark_mode_theme': 'darkly',
+}
