@@ -27,6 +27,10 @@ npm run start
 
 브라우저에서 `http://localhost:3000`으로 접속합니다.
 
+## 서버 배포 (Ubuntu)
+- 배포 스크립트: `deploy/scripts/setup_ubuntu.sh`
+- 문서: `deploy/README.md`
+
 ## 관리자 계정
 - 기본 이메일: `admin@sagekorea.org`
 - 기본 비밀번호: `ChangeMe123!`
